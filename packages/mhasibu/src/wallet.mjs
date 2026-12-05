@@ -17,6 +17,20 @@ export function maxPaymentUsd(config) {
 }
 
 export function createWallet(config = defaultConfig) {
+  // A contract call from the agent wallet. If the wallet can't pay the network fee (a family's own
+  // wallet holds a little XLM; storage rent after a quiet week can cost several XLM), top it up from
+  // the operator (config.topUpAgent) and send once more. Safe: the first send never reached the ledger.
+  const invokeAgent = async (method, args) => {
+    const soroban = createSoroban({ rpcUrl: config.rpcUrl });
+    const signer = Keypair.fromSecret(config.agentSecret);
+    try {
+      return await soroban.invoke(signer, config.purseContractId, method, args);
+    } catch (err) {
+      if (!err?.lowBalance || !config.topUpAgent) throw err;
+      await config.topUpAgent(signer.publicKey());
+      return soroban.invoke(signer, config.purseContractId, method, args);
+    }
+  };
   // The gateway's private routes (orders) need its key: GATEWAY_API_KEY, the same on both services.
   const gatewayAuth = () => (config.gatewayApiKey ? { authorization: `Bearer ${config.gatewayApiKey}` } : {});
   const json = async (res) => { const body = await res.json().catch(() => ({})); if (!res.ok) throw new Error(body.error ?? `HTTP ${res.status}`); return body; };
@@ -77,19 +91,18 @@ export function createWallet(config = defaultConfig) {
     // saved destination on-chain, then sends the amount to the agent wallet. Throws
     // ContractRefused when the contract says no. Phase 1 (no contract): not defined.
     release: !config.purseContractId ? undefined : async ({ utility, destination, amount, orderId }) => {
-      const soroban = createSoroban({ rpcUrl: config.rpcUrl });
-      const { hash } = await soroban.invoke(Keypair.fromSecret(config.agentSecret), config.purseContractId, "buy", buyArgs({ utility, destination, amount, orderId, key: config.destHashKey, contractId: config.purseContractId }));
+      const { hash } = await invokeAgent("buy", buyArgs({ utility, destination, amount, orderId, key: config.destHashKey, contractId: config.purseContractId }));
       return { tx: hash, contractId: config.purseContractId };
     },
 
     // Phase 2 settlement calls. They take the on-chain reference (sha256 of the order id, hex), so an
     // open order can be settled even if Mhasibu lost the id: the contract only stores the hash.
     refundRef: !config.purseContractId ? undefined : async (ref) => {
-      const { hash } = await createSoroban({ rpcUrl: config.rpcUrl }).invoke(Keypair.fromSecret(config.agentSecret), config.purseContractId, "refund", refArgs(ref));
+      const { hash } = await invokeAgent("refund", refArgs(ref));
       return { tx: hash };
     },
     commitRef: !config.purseContractId ? undefined : async (ref) => {
-      const { hash } = await createSoroban({ rpcUrl: config.rpcUrl }).invoke(Keypair.fromSecret(config.agentSecret), config.purseContractId, "commit", refArgs(ref));
+      const { hash } = await invokeAgent("commit", refArgs(ref));
       return { tx: hash };
     },
 

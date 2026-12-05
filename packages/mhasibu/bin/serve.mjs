@@ -87,6 +87,13 @@ const agentAddress = Keypair.fromSecret(config.agentSecret).publicKey();
 // Privy login, Mama's session) before it reaches these routes; they all need Mhasibu's key.
 const gatewayAuth = config.gatewayApiKey ? { authorization: `Bearer ${config.gatewayApiKey}` } : {};
 const signup = createSignup({ config });
+// A family's agent wallet that can't pay a network fee is topped up from the operator on the spot,
+// then the call is sent again (see createWallet). The shared wallet is the operator itself.
+config.topUpAgent = async (address) => {
+  if (address === agentAddress) throw new Error("the operator wallet is low on XLM");
+  const sent = await signup.topUpAgentXlm(address, { force: true });
+  console.log(`XLM top-up on demand: ${sent} XLM to ${address}`);
+};
 const families = createFamilies({
   purses,
   signup,
@@ -130,7 +137,7 @@ async function adoptPlans() {
 })(90_000);
 
 // Each family's own agent wallet pays its network fees: check hourly, top up from the operator
-// below 2 XLM. One failure is logged and retried next hour.
+// below 10 XLM (to 25). One failure is logged and retried next hour.
 setInterval(async () => {
   const wallets = (purses.all?.() ?? []).filter((p) => p.agent?.address);
   for (let i = 0; i < wallets.length; i += 8) {

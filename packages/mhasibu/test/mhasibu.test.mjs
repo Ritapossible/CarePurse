@@ -903,3 +903,19 @@ test("a message id from the page is kept on her history line, so a lost answer c
   assert.equal(mine.at(-1).cid, undefined);
   assert.equal(h[h.indexOf(mine.at(-2)) + 1].from, "mhasibu"); // its answer right after it
 });
+
+test("a release that can't be confirmed tells the guardian, keeps the open order, and buys nothing more", async () => {
+  const purses = createPurseStore(null, { seed: false });
+  purses.put(newPurse({ ...DEMO_PURSE, id: "a", contractId: "CA" }));
+  let releases = 0;
+  const walletFor = () => ({ ...fakeWallet(), release: async () => { releases++; throw new Error("send failed: txInsufficientBalance"); }, commitRef: async () => ({ tx: "c" }) });
+  const mhasibu = createMhasibu({ purses, wallet: fakeWallet(), walletFor, understander: createUnderstander(null), clock: () => MONDAY_10AM, wait: async () => {}, log: () => {} });
+  await mhasibu.handle("a", "my light is finished");
+  await mhasibu.handle("a", "1");
+  const p = purses.get("a");
+  const note = p.notifications.find((n) => n.kind === "check-payment");
+  assert.ok(note, "the guardian is told");
+  assert.match(note.text, /couldn't be confirmed \(send failed: txInsufficientBalance\)/);
+  assert.ok(p.openOrder, "the order stays open until the chain is asked");
+  assert.equal(releases, 1);
+});

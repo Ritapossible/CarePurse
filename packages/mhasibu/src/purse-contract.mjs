@@ -143,6 +143,9 @@ function makeSoroban({ rpcUrl, networkPassphrase }) {
       const code = sent.errorResult?.result().switch().name ?? "unknown";
       const err = new Error(`send failed: ${code}`);
       err.badSeq = code === "txBadSeq";
+      // The signer can't pay the fee (storage rent can be several XLM). Rejected before the ledger,
+      // so nothing happened on-chain: safe to top the signer up and send again.
+      err.lowBalance = code === "txInsufficientBalance" || code === "txInsufficientFee";
       throw err;
     }
     const done = await server.pollTransaction(sent.hash, { attempts: 30 });

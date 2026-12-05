@@ -88,12 +88,14 @@ export function createSignup({ config, fetchImpl = fetch }) {
 
   // Keep a family's agent wallet able to pay its network fees: below `min` XLM, the operator sends
   // it back up to the starting amount. Returns the XLM sent (0 if none was needed).
-  async function topUpAgentXlm(address, { min = 2 } = {}) {
+  // Kept between 10 and 25 XLM: storage rent on a quiet purse can cost several XLM in one call.
+  const AGENT_TARGET_XLM = Number(config.agentTargetXlm ?? 25);
+  async function topUpAgentXlm(address, { min = Number(config.agentMinXlm ?? 10), force = false } = {}) {
     const res = await fetchImpl(`${config.horizonUrl}/accounts/${address}`);
     if (!res.ok) return 0;
     const xlm = Number((await res.json()).balances?.find((b) => b.asset_type === "native")?.balance ?? 0);
-    if (xlm >= min) return 0;
-    const amount = (Number(AGENT_START_XLM) - xlm).toFixed(7);
+    if (!force && xlm >= min) return 0;
+    const amount = (AGENT_TARGET_XLM - xlm).toFixed(7);
     if (!(Number(amount) > 0)) return 0;
     await asOperator(async () => {
       const operator = await server.getAccount(agent.publicKey());

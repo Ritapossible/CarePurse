@@ -38,6 +38,12 @@ test("submit: a busy node is retried, a duplicate is awaited, a bad sequence is 
   soroban.server.sendTransaction = async () => ({ status: "ERROR", errorResult: { result: () => ({ switch: () => ({ name: "txBadSeq" }) }) } });
   const err = await soroban.submit(tx).catch((e) => e);
   assert.equal(err.badSeq, true);
+  for (const name of ["txInsufficientBalance", "txInsufficientFee"]) {
+    soroban.server.sendTransaction = async () => ({ status: "ERROR", errorResult: { result: () => ({ switch: () => ({ name }) }) } });
+    const low = await soroban.submit(tx).catch((e) => e);
+    assert.equal(low.lowBalance, true, name); // too little XLM for the fee: rejected before the ledger
+    assert.equal(low.badSeq, false);
+  }
   assert.equal(createSoroban({ rpcUrl: "https://fake-rpc.invalid" }), soroban); // one client per address
 });
 
@@ -66,4 +72,38 @@ test("archived storage: a restore is sent first, then the call is simulated agai
   assert.equal(await soroban.restoreIfArchived({ transactionData: new SorobanDataBuilder() }, signer), false);
   assert.equal(sent.length, before);
   void TransactionBuilder;
+});
+
+test("an agent wallet too low on XLM for the fee is topped up once, then the call is sent again", async () => {
+  const { Keypair } = await import("@stellar/stellar-sdk");
+  const { createWallet } = await import("../src/wallet.mjs");
+  const agent = Keypair.random();
+  const rpcUrl = "https://fake-rpc-lowbalance.invalid";
+  const soroban = createSoroban({ rpcUrl });
+  const low = () => Object.assign(new Error("send failed: txInsufficientBalance"), { lowBalance: true });
+  const base = { rpcUrl, agentSecret: agent.secret(), purseContractId: "CDDLZRUO6RDQIL7DRSYADU7S5GHA4AFEYMUEU3SC5AEKQT3NH3CPZ6UB", ngnPerUsdc: 1500, network: "stellar:testnet", usdc: { contractId: "CUSDC" } };
+
+  let sends = 0;
+  const toppedUp = [];
+  soroban.invoke = async (_signer, _id, method) => { sends++; if (sends === 1) throw low(); return { hash: `h-${method}` }; };
+  const wallet = createWallet({ ...base, topUpAgent: async (address) => { toppedUp.push(address); } });
+  assert.equal((await wallet.commitRef("ab".repeat(32))).tx, "h-commit");
+  assert.equal(sends, 2);
+  assert.deepEqual(toppedUp, [agent.publicKey()]);
+
+  // Still too low after the top-up: the error goes up, no third send.
+  sends = 0;
+  soroban.invoke = async () => { sends++; throw low(); };
+  await assert.rejects(wallet.refundRef("ab".repeat(32)), /txInsufficientBalance/);
+  assert.equal(sends, 2);
+
+  // Any other failure, or no top-up hook: no retry.
+  sends = 0;
+  soroban.invoke = async () => { sends++; throw new Error("transaction FAILED"); };
+  await assert.rejects(wallet.commitRef("ab".repeat(32)), /FAILED/);
+  assert.equal(sends, 1);
+  sends = 0;
+  soroban.invoke = async () => { sends++; throw low(); };
+  await assert.rejects(createWallet(base).commitRef("ab".repeat(32)), /txInsufficientBalance/);
+  assert.equal(sends, 1);
 });

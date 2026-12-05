@@ -182,6 +182,7 @@ export function createMhasibu({
           // A timeout or send error can come AFTER the release landed on-chain. Keep the open order
           // (released: unknown); the next message asks the chain and settles it. Don't say "not charged".
           log({ type: "release-unknown", message: err.message });
+          notifyGuardian(purse, "check-payment", `Mama's ₦${ngn.toLocaleString("en-NG")} ${utility} top-up couldn't be confirmed (${err.message.slice(0, 120)}). Nothing more will be bought until it's settled; Mhasibu checks again within a minute and on her next message.`);
           return say.checking(lang, { guardian: purse.guardian.name });
         }
         // Refused in simulation: nothing moved.
