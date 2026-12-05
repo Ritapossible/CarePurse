@@ -2,6 +2,7 @@
 // Mama's purchases: every top-up Mhasibu bought for her, grouped by day, newest first.
 // Same big, plain style as her chat. Amounts are face value (the service fee is her daughter's).
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import Footer from "@/components/Footer";
 import TokenCard from "@/components/TokenCard";
@@ -60,6 +61,8 @@ function Row({ p }: { p: Purchase }) {
 }
 
 export default function PurchasesPage() {
+  // The same page serves the demo (/demo/purchases): back goes to the chat it came from.
+  const back = usePathname().startsWith("/demo") ? "/demo" : "/chat";
   const [purchases, setPurchases] = useState<Purchase[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>("all");
@@ -87,7 +90,7 @@ export default function PurchasesPage() {
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-3 pt-3">
       <section className="flex-1 rounded-[20px] border border-line bg-white">
         <header className="flex items-center gap-3 border-b border-line px-5 py-4">
-          <Link href="/chat" aria-label="Back to chat" className="-ml-1 rounded-[10px] p-1 transition-colors duration-150 hover:bg-surface">
+          <Link href={back} aria-label="Back to chat" className="-ml-1 rounded-[10px] p-1 transition-colors duration-150 hover:bg-surface">
             <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7 3.5 2.5 8 7 12.5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
           </Link>
           <h1 className="text-lg font-medium">My purchases</h1>
@@ -119,7 +122,7 @@ export default function PurchasesPage() {
           {!error && purchases !== null && days.length === 0 && (
             <div className="px-5 py-10 text-center">
               <p className="text-[17px]">{filter === "all" ? "Nothing bought yet." : `No ${NAME[filter as Purchase["utility"]].toLowerCase()} bought yet.`}</p>
-              <Link href="/chat" className="mt-4 inline-flex h-11 items-center rounded-[10px] bg-foreground px-5 font-medium text-background">Ask Mhasibu AI</Link>
+              <Link href={back} className="mt-4 inline-flex h-11 items-center rounded-[10px] bg-foreground px-5 font-medium text-background">Ask Mhasibu AI</Link>
             </div>
           )}
           {days.map(([key, list]) => (

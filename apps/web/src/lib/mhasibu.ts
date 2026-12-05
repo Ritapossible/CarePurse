@@ -25,10 +25,13 @@ export async function saveAccessCode(code: string) {
   await fetch(`${MHASIBU_URL}/v1/history`, { headers: { "x-access-code": memoryCode } }).catch(() => {});
   window.location.reload();
 }
-const withCode = (headers: Record<string, string> = {}) => ({ ...headers, "x-access-code": accessCode() });
+// Pages under /demo always use the shared demo purse, even on a phone that is signed in as a real
+// Mama (her session cookie would otherwise win in the relay). The relay decides; this only asks.
+const onDemoPage = () => typeof window !== "undefined" && window.location.pathname.startsWith("/demo");
+const withCode = (headers: Record<string, string> = {}) => ({ ...headers, "x-access-code": accessCode(), ...(onDemoPage() ? { "x-carepurse-demo": "1" } : {}) });
 // EventSource can't send headers: the live log relies on the relay's cookie (set by the first call
-// that carried the code, see AgentLog), never on a code in its URL.
-export const eventsUrl = () => `${MHASIBU_URL}/v1/events`;
+// that carried the code, see AgentLog), never on a code in its URL. On /demo it asks for the demo purse.
+export const eventsUrl = () => `${MHASIBU_URL}/v1/events${onDemoPage() ? "?demo=1" : ""}`;
 
 export type ChatLine = { from: "mama" | "mhasibu"; text: string; at?: string; cid?: string };
 

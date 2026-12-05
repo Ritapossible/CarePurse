@@ -40,6 +40,8 @@ async function relay(request: Request, path: string[]) {
     accessCodeSet: Boolean(ACCESS_CODE),
     production: process.env.NODE_ENV === "production",
     publicDemo: PUBLIC_DEMO,
+    // Asked for by the /demo pages (a header; the live log, which can't send headers, uses ?demo=1).
+    wantDemo: request.headers.get("x-carepurse-demo") === "1" || url.searchParams.get("demo") === "1",
   });
   if (!decision.ok) return Response.json({ error: decision.error }, { status: decision.status });
   // A correct code is remembered in an httpOnly cookie, so the live log never needs it in a URL.

@@ -2,6 +2,7 @@
 // Mama's chat. Made for an older reader: large text, high contrast, options she can tap
 // instead of typing a number, and her last light token always in reach.
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import MhasibuAvatar from "./MhasibuAvatar";
 import TokenCard from "./TokenCard";
@@ -136,6 +137,7 @@ function Bubble({ line, onPick, live }: { line: ChatLine; onPick: (n: string) =>
 }
 
 export default function Chat({ purse = "demo" }: { purse?: string }) {
+  const onDemo = usePathname().startsWith("/demo");
   const [lines, setLines] = useState<ChatLine[]>([]);
   const [name, setName] = useState("Mama");
   const [text, setText] = useState("");
@@ -226,7 +228,7 @@ export default function Chat({ purse = "demo" }: { purse?: string }) {
           <div className="font-medium leading-tight">Mhasibu AI</div>
           <div className="truncate text-sm text-muted">For Mama {name}</div>
         </div>
-        <Link href="/chat/purchases" className="inline-flex h-10 items-center gap-2 rounded-[10px] border border-line bg-white px-4 text-sm font-medium transition-colors duration-150 hover:border-foreground">
+        <Link href={onDemo ? "/demo/purchases" : "/chat/purchases"} className="inline-flex h-10 items-center gap-2 rounded-[10px] border border-line bg-white px-4 text-sm font-medium transition-colors duration-150 hover:border-foreground">
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h4" /></svg>
           Purchases
         </Link>

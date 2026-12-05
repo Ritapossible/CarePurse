@@ -4,6 +4,8 @@
 //   - The demo: the demo purse only. Open to everyone when PUBLIC_DEMO is on (the default: the
 //     "Try the demo" link); otherwise it needs WEB_ACCESS_CODE, from the page or the demo cookie.
 //   - Demo not public and no access code set in production: the demo is closed.
+//   - A /demo page asks for the demo purse (wantDemo): it gets the demo purse even on a phone signed
+//     in as a real Mama, so a visitor never spends from her own family's purse by mistake.
 
 export const DEMO_ONLY = new Set(["POST v1/demo/overspend", "POST v1/demo/wrong-destination"]);
 export const ALLOWED = new Set(["GET v1/status", "GET v1/history", "GET v1/tokens", "GET v1/purchases", "GET v1/events", "POST v1/chat", "POST v1/tokens/seen", ...DEMO_ONLY]);
@@ -18,11 +20,12 @@ export function decide(input: {
   accessCodeSet: boolean;
   production: boolean;
   publicDemo?: boolean; // the demo purse is open to every visitor (testnet, sandbox, rate-limited by Mhasibu)
+  wantDemo?: boolean; // the request comes from a /demo page
 }): Decision {
-  const { route, mamaPurse, codeOk, accessCodeSet, production, publicDemo = false } = input;
+  const { route, mamaPurse, codeOk, accessCodeSet, production, publicDemo = false, wantDemo = false } = input;
   if (!ALLOWED.has(route)) return { ok: false, status: 404, error: "not found" };
   if (route === "GET v1/status") return { ok: true, purse: null };
-  if (mamaPurse && !DEMO_ONLY.has(route)) return { ok: true, purse: mamaPurse };
+  if (mamaPurse && !DEMO_ONLY.has(route) && !wantDemo) return { ok: true, purse: mamaPurse };
   if (publicDemo) return { ok: true, purse: "demo" };
   if (!accessCodeSet && production) return { ok: false, status: 503, error: "WEB_ACCESS_CODE is not set on the web app, so the demo is closed." };
   if (accessCodeSet && !codeOk) return { ok: false, status: 401, error: "access code needed" };
@@ -32,7 +35,7 @@ export function decide(input: {
 // The upstream query and body: the purse is always the one decided here, never the browser's.
 export function pin(route: string, purse: string | null, query: URLSearchParams, json: Record<string, unknown> | null) {
   const out = new URLSearchParams();
-  query.forEach((v, k) => { if (k !== "code" && k !== "purse") out.set(k, v); });
+  query.forEach((v, k) => { if (k !== "code" && k !== "purse" && k !== "demo") out.set(k, v); });
   const method = route.split(" ")[0];
   if (purse && PER_PURSE.has(route) && method === "GET") out.set("purse", purse);
   const body = method === "POST" ? JSON.stringify(PER_PURSE.has(route) ? { ...(json ?? {}), purse } : (json ?? {})) : undefined;
