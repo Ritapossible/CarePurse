@@ -264,3 +264,14 @@ Contract **v4** `CBWQ4EQSCNTDRQFJ6YLZT2GOUEHKA6N233IKZBGOVHKMZDQ5R2AG5OBV` (v1, 
 
 ## 2026-11-22: No double buy from a queued message (review)
 - A message waiting behind a running top-up isn't in the history yet, so the page used to say "send it again" after 15 s. Now the server acknowledges each message (by its id) on arrival and lists it as `pending` with the history until it's answered; the page keeps waiting while it's pending or unanswered, and says "send it again" only if the server never saw it during the whole ~2-minute wait. Tested live: a queued message shows as pending, then answered.
+
+## 2026-12-05: First place at EmpowerHer; Version 2 is CarePurse by Constant
+- CarePurse won first place at the EmpowerHer hackathon.
+- Version 2 is a real product, not a demo, and lives under the founder's parent company, ConstantUnits ([github.com/Ritapossible/Constant](https://github.com/Ritapossible/Constant)), as **CarePurse by Constant**: Constant's "family and remote lines", rebuilt on Constant's engine (ledger, pots, rules, VTpass, Paystack, delivery, forecasts). Recorded there as D-097, with the full brief in `docs/CAREPURSE.md`.
+- **Pitch:** "Send light, not cash." Nigerians abroad fund their family's bills; the parent asks on WhatsApp in her own words; bills are paid within the child's limits; every receipt is visible. Verify and cite any market size before using it.
+- **Users, in order:** diaspora children (UK, US, Canada) supporting parents; city children supporting parents in another state; later landlords, employers, churches and NGOs.
+- **Version 2 product:** WhatsApp first for the parent; proactive refills from Constant's forecasts; approval requests above the limit; a family pot several siblings fund; funding in pounds and dollars through a licensed partner, with USDC on Stellar underneath; cable TV, later medicine, school fees and gas.
+- **Money:** a fee per top-up or a family plan, the FX margin, VTpass commissions, and an x402 top-up API sold to other apps and agents.
+- **Open decisions (in Constant):** licensing for diaspora funds; one Stellar contract model (this repo's purse, or Constant's mandate, which leans safer legally); free text under Constant's "no LLM on the money path"; no chain words on screen; fraud controls for card-funded airtime and data.
+- **First engineering step:** bring Constant's Stellar rail up to this prototype's standard. This repo stays as the hackathon prototype.
+

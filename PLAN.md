@@ -131,3 +131,17 @@ Before mainnet (we are on Stellar testnet and the VTpass sandbox for now):
 Growth:
 - [ ] Mhasibu AI on WhatsApp (WhatsApp Business API): Mama chats where she already is.
 - [ ] Expand beyond Nigeria, starting with Tanzania (Swahili, shillings, local electricity and mobile networks).
+
+## Version 2: CarePurse by Constant (after the hackathon)
+
+CarePurse won first place. Version 2 is built inside ConstantUnits ([github.com/Ritapossible/Constant](https://github.com/Ritapossible/Constant)), not in this repo: decision D-097 and `docs/CAREPURSE.md` there. This repo stays the hackathon prototype and the reference for the Stellar standard.
+
+- [ ] Upgrade Constant's Stellar rail to this prototype's standard (audit first; Constant's PLAN.md, "Stellar upgrade").
+- [ ] Decide the open questions in D-097: licensing, one contract model, free text and the no-LLM rule, words on screen, fraud controls.
+- [ ] Family and recipient lines on Constant's engine.
+- [ ] WhatsApp for the parent (buttons first, English and Pidgin).
+- [ ] Approval requests above the limit, and the family pot.
+- [ ] Funding in pounds and dollars through a licensed partner.
+- [ ] Closed beta with 30 to 50 diaspora families.
+- [ ] Mainnet, then the x402 top-up API for other apps and agents.
+
