@@ -70,6 +70,19 @@ export type Status = {
   agent: string;
   gateway: string;
   demoMode: boolean;
+  demo?: DemoSummary | null;
+};
+
+type Limit = { perTopup?: number; perDay?: number; perWeek?: number; perMonth?: number };
+// The public demo's Mama, her saved numbers and her limits (from Mhasibu's status).
+export type DemoSummary = {
+  mama: string;
+  guardian: string;
+  destinations: { electricity: string; airtime: string; data: string };
+  providers: { disco: string; network: string };
+  limits: { electricity: Limit; airtime: Limit; data: Limit };
+  monthlyCap: number;
+  paused: boolean;
 };
 
 // A top-up can take 10 to 30 seconds. After a minute (or a server error) the reply may still come:

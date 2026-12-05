@@ -282,7 +282,12 @@ Contract **v4** `CBWQ4EQSCNTDRQFJ6YLZT2GOUEHKA6N233IKZBGOVHKMZDQ5R2AG5OBV` (v1, 
 - **Rules:** no names or tokens; meter and phone last 4 only; a family is listed only if the daughter opts in (off by default); labelled "Stellar testnet · VTpass sandbox · not independently audited" until mainnet. Details in PLAN.md, "After the hackathon".
 
 ## 2026-12-05: R3taLabs is the parent; "Send care, not cash"; cable next
-- **Parent:** **R3taLabs**, the founder's own studio, makes both **CarePurse** and **Constant** (sister products on one engine). This replaces "CarePurse by Constant" above. "Constant" as a company name clashed with Constant Capital and Constant Ventures. Customers see the product names; "by R3taLabs" is the credit. Always spelt R3taLabs. Recorded in Constant as D-098.
+- **Parent:** **R3taLabs**, the founder's own studio, makes both **CarePurse** and **ConstantUnits** (sister products on one engine). This replaces "CarePurse by Constant" above. "Constant" as a company name clashed with Constant Capital and Constant Ventures. Customers see the product names; "by R3taLabs" is the credit. Always spelt R3taLabs. Recorded in Constant as D-098.
 - **Tagline:** "Send care, not cash" (sub-line: light, data, airtime and TV for the people you love, paid from anywhere). It names no single bill, so it covers airtime, data and cable too. "Send light, not cash" stays as an electricity campaign line.
 - **Cable next:** DStv, GOtv and StarTimes through the agent, with a cable cap in the contract and the decoder number set by the daughter (PLAN.md, "More bills").
 
+
+## 2026-12-05: Public demo ("Try the demo")
+- **What:** `/demo` is open to every visitor (no access code), linked from the footer and the header menu, like 10kobo's demo. You chat as Mama Ngozi with the VTpass sandbox's test meter (1111111111111, Ikeja Electric) and phone (08011111111, MTN). Below the chat and the live log: her saved numbers, her limits, what Mhasibu AI can't do, things to try, and "good to know".
+- **Safety:** the relay pins every public request to the demo purse (never a family's); testnet USDC and the VTpass sandbox only; Mhasibu's rate limits (15 messages a minute per visitor, 120 overall) and the demo purse's on-chain caps bound it. `PUBLIC_DEMO=0` on the web app closes it back to the access code.
+- **Live numbers:** Mhasibu's public `/v1/status` now includes the demo purse's numbers and limits (`demo`), so the page always shows the real ones; the Standard plan is the fallback until the backend is redeployed.

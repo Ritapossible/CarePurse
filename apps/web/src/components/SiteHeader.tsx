@@ -5,6 +5,7 @@ import MobileMenu from "./MobileMenu";
 const NAV = [
   { href: "/#how", label: "How it works" },
   { href: "/#faq", label: "FAQ" },
+  { href: "/demo", label: "Demo" },
   { href: "/dashboard", label: "Sign in" },
 ];
 
@@ -14,6 +15,7 @@ const MENU = [
   { href: "/#log", label: "Receipts" },
   { href: "/#rules", label: "The rules" },
   { href: "/#faq", label: "FAQ" },
+  { href: "/demo", label: "Try the demo" },
   { href: "/dashboard", label: "Sign in" },
 ];
 

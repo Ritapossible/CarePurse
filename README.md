@@ -11,7 +11,7 @@
 [![Next.js](https://img.shields.io/badge/web-Next.js-0F0F0F?logo=nextdotjs)](apps/web)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0F0F0F)](LICENSE)
 
-[**Live app**](https://care-purse.vercel.app) · [Architecture](ARCHITECTURE.md) · [Sign-up flow](SIGNUP.md) · [Plan](PLAN.md) · [Deploy](DEPLOY.md)
+[**Live app**](https://care-purse.vercel.app) · [**Try the demo**](https://care-purse.vercel.app/demo) · [Architecture](ARCHITECTURE.md) · [Sign-up flow](SIGNUP.md) · [Plan](PLAN.md) · [Deploy](DEPLOY.md)
 
 <sub>Live Stellar Testnet payment · sandbox utility fulfilment</sub><br/>
 <sub>A product of <b>R3taLabs</b> · Send care, not cash</sub>
@@ -217,7 +217,7 @@ flowchart LR
 <details>
 <summary><b>Demo for judges</b></summary>
 
-- `/demo?code=…` (the access code is then kept in a secure cookie) shows Mama's chat beside the live **Agent & x402 Log**: the understanding step, the 402, the contract release, the signed payment and every Stellar transaction, as they happen.
+- `/demo` (public, "Try the demo" in the footer) shows Mama's chat beside the live **Agent & x402 Log**: the understanding step, the 402, the contract release, the signed payment and every Stellar transaction, as they happen.
 - Two on-chain refusal buttons: **take more than the cap** (refused with `OverPerTopup`) and **pay a meter that wasn't saved** (refused with Error #8). No USDC moves.
 
 </details>
@@ -255,7 +255,7 @@ flowchart LR
 5. In Mama's chat, tap **Light don almost finish** and pick an amount. The token arrives in seconds; on your dashboard you'll see the receipt with the fee and its Stellar transaction.
 6. Try asking for more than the plan allows (*"buy airtime of #2000"*): Mhasibu AI explains which limit stops it.
 
-For the judges' view, `/demo?code=…` (code from the team) shows the chat beside the live **Agent & x402 Log**.
+**[Try the demo](https://care-purse.vercel.app/demo)**: no sign-up. You chat as Mama Ngozi with the VTpass sandbox's test meter and phone, beside the live **Agent & x402 Log**. The page lists her limits and what Mhasibu AI can't do.
 
 **Testnet resets on 16 December 2026 (17:00 UTC):** every Stellar testnet account, contract and transaction is erased then, including the links in this README. If you read this afterwards, the links are gone; the app is redeployed on the fresh testnet.
 
@@ -294,7 +294,7 @@ npm run chat             # or chat in the terminal
 
 # 3. Web app
 cd ../../apps/web && npm install
-# .env.local: MHASIBU_URL=http://localhost:4022, MHASIBU_API_KEY, NEXT_PUBLIC_PRIVY_APP_ID, PRIVY_APP_SECRET (server only), WEB_ACCESS_CODE (demo)
+# .env.local: MHASIBU_URL=http://localhost:4022, MHASIBU_API_KEY, NEXT_PUBLIC_PRIVY_APP_ID, PRIVY_APP_SECRET (server only), PUBLIC_DEMO (0 closes the demo), WEB_ACCESS_CODE (only when closed)
 npm run dev              # http://localhost:3000
 ```
 

@@ -30,6 +30,16 @@ test("the demo needs the access code; without one set in production it is closed
   assert.deepEqual(decide({ ...base, route: "POST v1/chat", accessCodeSet: false, production: false }), { ok: true, purse: "demo" }); // local development
 });
 
+test("the public demo: anyone may use the demo purse, never someone else's, and Mama keeps her own", () => {
+  const open = { ...base, publicDemo: true };
+  assert.deepEqual(decide({ ...open, route: "POST v1/chat" }), { ok: true, purse: "demo" }); // no code needed
+  assert.deepEqual(decide({ ...open, route: "POST v1/chat", accessCodeSet: false }), { ok: true, purse: "demo" });
+  assert.deepEqual(decide({ ...open, route: "GET v1/history", mamaPurse: "p_mama" }), { ok: true, purse: "p_mama" });
+  assert.deepEqual(decide({ ...open, route: "POST v1/family/withdraw" }), { ok: false, status: 404, error: "not found" });
+  const pinned = pin("POST v1/chat", "demo", new URLSearchParams(), { purse: "p_mama", text: "hi" });
+  assert.equal(JSON.parse(pinned.body!).purse, "demo"); // a visitor can't reach a family's purse
+});
+
 test("Mama can't press the demo's attack buttons; unknown routes don't exist; status is public", () => {
   assert.equal(decide({ ...base, route: "POST v1/demo/overspend", mamaPurse: "p_mama" }).ok, false); // she has no access code
   assert.deepEqual(decide({ ...base, route: "POST v1/demo/overspend", mamaPurse: "p_mama", codeOk: true }), { ok: true, purse: "demo" });

@@ -1,29 +1,50 @@
-// Demo view for the judges: Mama's chat on the left, the live Agent & x402 Log on the right.
+// The public demo ("Try the demo" in the footer): Mama's chat and the live Agent & x402 Log, then
+// who you're chatting as, her limits and what Mhasibu AI can't do. Testnet and the VTpass sandbox only.
+import type { Metadata } from "next";
 import AgentLog from "@/components/AgentLog";
 import Chat from "@/components/Chat";
-import Footer from "@/components/Footer";
+import DemoDetails from "@/components/DemoDetails";
+import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+
+export const metadata: Metadata = {
+  title: "Try the demo · CarePurse",
+  description: "Chat with Mhasibu AI as Mama, on the Stellar testnet with the VTpass sandbox's test meter and phone. See her limits and what the agent can't do.",
+};
 
 export default function DemoPage() {
   return (
-    <div className="flex h-dvh flex-col">
+    <div className="min-h-dvh bg-[#fbf9f6]">
       <SiteHeader />
-      <main className="mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col px-4 pt-6">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <p className="text-sm text-muted">Live demo</p>
-            <h1 className="mt-1 text-2xl font-medium">Mama’s chat and Mhasibu AI’s x402 log</h1>
+      <main className="mx-auto w-full max-w-6xl px-4 pb-16 pt-8 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#8a5a2b]">Live demo</p>
+            <h1 className="mt-2 text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">Chat with Mhasibu AI as Mama</h1>
+            <p className="mt-3 text-secondary">
+              Ask for light, airtime or data in English or Pidgin. Watch every step on the right: the checks, the x402 payment and the
+              contract’s answer on Stellar. No sign-up needed.
+            </p>
           </div>
-          <span className="inline-flex items-center gap-2 text-sm text-muted">
-            <span className="h-2 w-2 rounded-full bg-live" /> Stellar Testnet
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1.5 text-sm text-secondary">
+            <span className="h-2 w-2 rounded-full bg-live" /> Stellar testnet · VTpass sandbox
           </span>
         </div>
-        <div className="grid min-h-0 flex-1 gap-4 md:grid-cols-[minmax(0,420px)_1fr]">
-          <Chat />
-          <AgentLog />
+
+        <div className="mt-8 grid gap-4 md:h-[min(720px,calc(100dvh-140px))] md:grid-cols-[minmax(0,420px)_1fr]">
+          <div className="h-[600px] min-h-0 md:h-auto">
+            <Chat />
+          </div>
+          <div className="h-[520px] min-h-0 md:h-auto">
+            <AgentLog />
+          </div>
         </div>
-        <Footer />
+
+        <div className="mt-10">
+          <DemoDetails />
+        </div>
       </main>
+      <SiteFooter />
     </div>
   );
 }

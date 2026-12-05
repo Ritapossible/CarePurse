@@ -142,6 +142,14 @@ setInterval(async () => {
   }
 }, 60 * 60_000).unref();
 
+// The public demo's Mama, her saved numbers and her limits, for the demo page. Only the shared demo
+// purse, whose numbers are the VTpass sandbox's test meter and phone; never a family's.
+function demoSummary() {
+  const p = purses.get("demo");
+  if (!p) return null;
+  return { mama: p.mama.name, guardian: p.guardian.name, destinations: p.destinations, providers: p.providers, limits: p.limits, monthlyCap: p.monthlyCap, paused: p.paused };
+}
+
 // Simple sliding-window limits (one instance): chat per purse, and the demo's attack buttons.
 const hits = new Map();
 function tooMany(key, max, windowMs) {
@@ -215,6 +223,7 @@ const server = http.createServer(async (req, res) => {
         gateway: config.gatewayUrl,
         rate: config.rate,
         demoMode,
+        demo: demoSummary(),
       });
     }
     if (req.method === "GET" && url.pathname === "/v1/history") {

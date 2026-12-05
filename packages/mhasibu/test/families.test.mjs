@@ -405,14 +405,14 @@ test("sign-in codes go by SMS when Termii is set; without SMS or the demo settin
   const { families: base, purses } = setup();
   await base.prepare({ ...SIGNUP, guardian: GUARDIAN, preset: "standard" });
   const { invite } = await base.complete({ privyId: GUARDIAN.privyId, signature: "0xgood" });
-  const withSms = createFamilies({ purses, signup: {}, config: { agentSecret: OPERATOR, showMamaCode: false }, sms, verifyMeter: async () => ({ ok: true }) });
+  const withSms = createFamilies({ purses, signup: {}, config: { agentSecret: OPERATOR, showMamaCode: false }, sms, verifyMeter: async () => ({ ok: true }), clock: () => NOW });
   assert.equal(withSms.invite(invite).codeBySms, true);
   const r = await withSms.sendCode(invite, "08031234567");
   assert.deepEqual(r, { sent: true, via: "sms" }); // the code is NOT returned to the page
   assert.equal(sent[0].url, "https://v3.api.termii.com/api/sms/send");
   assert.equal(sent[0].body.to, "2348031234567");
   assert.match(sent[0].body.sms, /your code is \d{6}/);
-  const closed = createFamilies({ purses, signup: {}, config: { agentSecret: OPERATOR, showMamaCode: false }, verifyMeter: async () => ({ ok: true }) });
+  const closed = createFamilies({ purses, signup: {}, config: { agentSecret: OPERATOR, showMamaCode: false }, verifyMeter: async () => ({ ok: true }), clock: () => NOW });
   await assert.rejects(closed.sendCode(invite, "08031234567"), /isn’t set up yet/);
 });
 

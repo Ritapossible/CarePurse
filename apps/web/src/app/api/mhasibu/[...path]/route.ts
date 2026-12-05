@@ -3,8 +3,8 @@
 //
 // Which purse a request may touch is decided here, never by the browser:
 //   - Mama signed in (her session cookie from the invite): her own purse, nothing else.
-//   - The demo link (?code=WEB_ACCESS_CODE): the demo purse only.
-// WEB_ACCESS_CODE is required in production for the demo: without it the demo routes are closed.
+//   - The demo: the demo purse only. Open to every visitor unless PUBLIC_DEMO=0; then it needs
+//     the access code (?code=WEB_ACCESS_CODE), and without one in production the demo is closed.
 import { createHash, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { MAMA_COOKIE, UPSTREAM, purseForSession } from "@/lib/server/mhasibu";
@@ -13,6 +13,9 @@ import { decide, pin } from "@/lib/server/relay-policy";
 const KEY = process.env.MHASIBU_API_KEY ?? "";
 const ACCESS_CODE = process.env.WEB_ACCESS_CODE ?? "";
 const DEMO_COOKIE = "cp_demo";
+// The public demo (the footer's "Try the demo"): testnet USDC and the VTpass sandbox only, rate-limited
+// by Mhasibu per visitor and overall, and bounded by the demo purse's on-chain caps. PUBLIC_DEMO=0 closes it.
+const PUBLIC_DEMO = process.env.PUBLIC_DEMO !== "0";
 
 function sameText(a: string, b: string) {
   const x = Buffer.from(a);
@@ -36,6 +39,7 @@ async function relay(request: Request, path: string[]) {
     codeOk: codeOk(offered) || codeOk(remembered),
     accessCodeSet: Boolean(ACCESS_CODE),
     production: process.env.NODE_ENV === "production",
+    publicDemo: PUBLIC_DEMO,
   });
   if (!decision.ok) return Response.json({ error: decision.error }, { status: decision.status });
   // A correct code is remembered in an httpOnly cookie, so the live log never needs it in a URL.

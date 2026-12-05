@@ -144,7 +144,7 @@ Growth:
 
 ## Version 2: CarePurse by R3taLabs (after the hackathon)
 
-CarePurse won first place. **R3taLabs** is the parent studio of CarePurse and Constant (Constant's D-098). Version 2 is built on Constant's engine ([github.com/Ritapossible/Constant](https://github.com/Ritapossible/Constant)), not in this repo: decisions D-097 and D-098 and `docs/CAREPURSE.md` there. This repo stays the hackathon prototype and the reference for the Stellar standard.
+CarePurse won first place. **R3taLabs** is the parent studio of CarePurse and ConstantUnits (its D-098). Version 2 is built on ConstantUnits' engine ([github.com/Ritapossible/Constant](https://github.com/Ritapossible/Constant)), not in this repo: decisions D-097 and D-098 and `docs/CAREPURSE.md` there. This repo stays the hackathon prototype and the reference for the Stellar standard.
 
 - [ ] Upgrade Constant's Stellar rail to this prototype's standard (audit first; Constant's PLAN.md, "Stellar upgrade").
 - [ ] Decide the open questions in D-097: licensing, one contract model, free text and the no-LLM rule, words on screen, fraud controls.
