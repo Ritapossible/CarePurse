@@ -371,6 +371,9 @@ docs/                  Diagrams and the ideation deck
 - **Mainnet money:** Circle USDC on Stellar mainnet, an off-ramp to refill the naira float, and production VTpass keys
 - **More than one instance** per service, with the rate and payment holds shared through the database
 
+**Proof of payment (planned):**
+- **A public proof page:** every CarePurse payment listed with what was bought, the naira and USDC amounts, how long it took and links to the Stellar transactions, so anyone can check it. Meter and phone numbers masked to the last 4 digits, no names or tokens, and a family is listed only if the daughter opts in. Clearly labelled testnet and sandbox until mainnet.
+
 **Growth:**
 - **Mhasibu AI on WhatsApp:** Mama chats with the same agent in the app she already uses every day, with no link or website to open
 - **Beyond Nigeria:** other African countries, starting with **Tanzania** (Swahili, Tanzanian shillings, local electricity and mobile networks), then more of East and West Africa

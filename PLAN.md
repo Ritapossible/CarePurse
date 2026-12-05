@@ -128,6 +128,13 @@ Before mainnet (we are on Stellar testnet and the VTpass sandbox for now):
 - [ ] Mainnet: Circle USDC on Stellar mainnet, an off-ramp to refill the naira float, production VTpass keys.
 - [ ] More than one instance per service (rate and payment holds shared through the database).
 
+Proof of payment (idea from 10kobo.xyz, to build later):
+- [ ] **A public proof page** (`/proof`): every real CarePurse payment listed, newest first, so anyone can check it instead of taking our word ("Don't take our word. Follow the receipt."). Each row: what was bought (light, airtime or data), the naira amount and the USDC paid, the route (purse contract → agent wallet → x402 gateway → VTpass), how long it took, the time, and links to the Stellar transactions on stellar.expert (the purse payout and the x402 settlement).
+- [ ] **Privacy:** no names, no tokens, ever. Meter and phone numbers show the last 4 digits only. A family appears only if the daughter ticks "Show our payments on the proof page" (off by default).
+- [ ] **Highlights at the top:** total payments, families, and a few examples (first electricity token, a refusal the contract enforced, a top-up approved by the daughter). Refusals count too: they prove the limits hold.
+- [ ] **An honest label on the page and in the footer:** "Stellar testnet · VTpass sandbox · not independently audited" now; "Mainnet pilot · limits apply" when that becomes true. Never claim more than is true.
+- [ ] Built from the stored receipts and on-chain events (no new data collected), read-only, cached, and linked from the landing page and the README.
+
 Growth:
 - [ ] Mhasibu AI on WhatsApp (WhatsApp Business API): Mama chats where she already is.
 - [ ] Expand beyond Nigeria, starting with Tanzania (Swahili, shillings, local electricity and mobile networks).

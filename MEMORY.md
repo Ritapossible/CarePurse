@@ -275,3 +275,8 @@ Contract **v4** `CBWQ4EQSCNTDRQFJ6YLZT2GOUEHKA6N233IKZBGOVHKMZDQ5R2AG5OBV` (v1, 
 - **Open decisions (in Constant):** licensing for diaspora funds; one Stellar contract model (this repo's purse, or Constant's mandate, which leans safer legally); free text under Constant's "no LLM on the money path"; no chain words on screen; fraud controls for card-funded airtime and data.
 - **First engineering step:** bring Constant's Stellar rail up to this prototype's standard. This repo stays as the hackathon prototype.
 
+
+## 2026-12-05: A public proof page, to build later
+- **Why:** 10kobo.xyz (Blockfuse Labs) lists every real payment with links to the blockchain records ("Don't take our word. Follow the receipt."). It is the strongest evidence for judges, partners and the Stellar Community Fund.
+- **What:** a `/proof` page built from stored receipts and on-chain events: what was bought, naira and USDC amounts, route, time taken, stellar.expert links; refusals the contract enforced count too.
+- **Rules:** no names or tokens; meter and phone last 4 only; a family is listed only if the daughter opts in (off by default); labelled "Stellar testnet · VTpass sandbox · not independently audited" until mainnet. Details in PLAN.md, "After the hackathon".
