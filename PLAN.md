@@ -135,13 +135,16 @@ Proof of payment (idea from 10kobo.xyz, to build later):
 - [ ] **An honest label on the page and in the footer:** "Stellar testnet · VTpass sandbox · not independently audited" now; "Mainnet pilot · limits apply" when that becomes true. Never claim more than is true.
 - [ ] Built from the stored receipts and on-chain events (no new data collected), read-only, cached, and linked from the landing page and the README.
 
+More bills:
+- [ ] **Cable TV through the agent:** DStv, GOtv and StarTimes through VTpass. Mama asks in the chat ("renew my DStv"); the agent renews the plan on file within the daughter's limits (a cable cap in the purse contract, like light, airtime and data), and can renew before expiry. The smartcard or IUC number is set by the daughter and checked with VTpass (the owner's name shown before saving), never taken from a chat message.
+
 Growth:
 - [ ] Mhasibu AI on WhatsApp (WhatsApp Business API): Mama chats where she already is.
 - [ ] Expand beyond Nigeria, starting with Tanzania (Swahili, shillings, local electricity and mobile networks).
 
-## Version 2: CarePurse by Constant (after the hackathon)
+## Version 2: CarePurse by R3taLabs (after the hackathon)
 
-CarePurse won first place. Version 2 is built inside ConstantUnits ([github.com/Ritapossible/Constant](https://github.com/Ritapossible/Constant)), not in this repo: decision D-097 and `docs/CAREPURSE.md` there. This repo stays the hackathon prototype and the reference for the Stellar standard.
+CarePurse won first place. **R3taLabs** is the parent studio of CarePurse and Constant (Constant's D-098). Version 2 is built on Constant's engine ([github.com/Ritapossible/Constant](https://github.com/Ritapossible/Constant)), not in this repo: decisions D-097 and D-098 and `docs/CAREPURSE.md` there. This repo stays the hackathon prototype and the reference for the Stellar standard.
 
 - [ ] Upgrade Constant's Stellar rail to this prototype's standard (audit first; Constant's PLAN.md, "Stellar upgrade").
 - [ ] Decide the open questions in D-097: licensing, one contract model, free text and the no-LLM rule, words on screen, fraud controls.

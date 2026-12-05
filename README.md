@@ -13,7 +13,8 @@
 
 [**Live app**](https://care-purse.vercel.app) · [Architecture](ARCHITECTURE.md) · [Sign-up flow](SIGNUP.md) · [Plan](PLAN.md) · [Deploy](DEPLOY.md)
 
-<sub>Live Stellar Testnet payment · sandbox utility fulfilment</sub>
+<sub>Live Stellar Testnet payment · sandbox utility fulfilment</sub><br/>
+<sub>A product of <b>R3taLabs</b> · Send care, not cash</sub>
 
 </div>
 
@@ -373,6 +374,9 @@ docs/                  Diagrams and the ideation deck
 
 **Proof of payment (planned):**
 - **A public proof page:** every CarePurse payment listed with what was bought, the naira and USDC amounts, how long it took and links to the Stellar transactions, so anyone can check it. Meter and phone numbers masked to the last 4 digits, no names or tokens, and a family is listed only if the daughter opts in. Clearly labelled testnet and sandbox until mainnet.
+
+**More bills:**
+- **Cable TV through the agent:** DStv, GOtv and StarTimes. Mama asks "renew my DStv" in the chat, the agent renews the same plan within the daughter's limits, and it can renew before the subscription runs out. The decoder number is set by the daughter, like the meter.
 
 **Growth:**
 - **Mhasibu AI on WhatsApp:** Mama chats with the same agent in the app she already uses every day, with no link or website to open

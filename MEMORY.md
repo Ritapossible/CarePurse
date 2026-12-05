@@ -280,3 +280,9 @@ Contract **v4** `CBWQ4EQSCNTDRQFJ6YLZT2GOUEHKA6N233IKZBGOVHKMZDQ5R2AG5OBV` (v1, 
 - **Why:** 10kobo.xyz (Blockfuse Labs) lists every real payment with links to the blockchain records ("Don't take our word. Follow the receipt."). It is the strongest evidence for judges, partners and the Stellar Community Fund.
 - **What:** a `/proof` page built from stored receipts and on-chain events: what was bought, naira and USDC amounts, route, time taken, stellar.expert links; refusals the contract enforced count too.
 - **Rules:** no names or tokens; meter and phone last 4 only; a family is listed only if the daughter opts in (off by default); labelled "Stellar testnet · VTpass sandbox · not independently audited" until mainnet. Details in PLAN.md, "After the hackathon".
+
+## 2026-12-05: R3taLabs is the parent; "Send care, not cash"; cable next
+- **Parent:** **R3taLabs**, the founder's own studio, makes both **CarePurse** and **Constant** (sister products on one engine). This replaces "CarePurse by Constant" above. "Constant" as a company name clashed with Constant Capital and Constant Ventures. Customers see the product names; "by R3taLabs" is the credit. Always spelt R3taLabs. Recorded in Constant as D-098.
+- **Tagline:** "Send care, not cash" (sub-line: light, data, airtime and TV for the people you love, paid from anywhere). It names no single bill, so it covers airtime, data and cable too. "Send light, not cash" stays as an electricity campaign line.
+- **Cable next:** DStv, GOtv and StarTimes through the agent, with a cable cap in the contract and the decoder number set by the daughter (PLAN.md, "More bills").
+
