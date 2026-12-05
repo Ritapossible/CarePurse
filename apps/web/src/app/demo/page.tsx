@@ -31,11 +31,12 @@ export default function DemoPage() {
           </span>
         </div>
 
-        <div className="mt-8 grid gap-4 md:h-[min(720px,calc(100dvh-140px))] md:grid-cols-[minmax(0,420px)_1fr]">
-          <div className="h-[600px] min-h-0 md:h-auto">
+        <div className="mt-8 grid grid-cols-1 gap-4 md:h-[min(720px,calc(100dvh-140px))] md:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
+          {/* On phones the chat gets its own frame (it draws one itself from the sm breakpoint). */}
+          <div className="h-[600px] min-h-0 min-w-0 overflow-hidden rounded-[20px] border border-line sm:overflow-visible sm:rounded-none sm:border-0 md:h-auto">
             <Chat />
           </div>
-          <div className="h-[520px] min-h-0 md:h-auto">
+          <div className="h-[520px] min-h-0 min-w-0 md:h-auto">
             <AgentLog />
           </div>
         </div>

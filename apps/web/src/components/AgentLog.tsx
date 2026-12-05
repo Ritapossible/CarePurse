@@ -142,7 +142,7 @@ export default function AgentLog() {
 
       {status?.demoMode && status.phase === 2 && (
         <div className="space-y-3 border-t border-line px-5 py-3">
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
             <p className="text-sm text-muted">Skip Mhasibu&rsquo;s checks and ask the contract for more than Adaeze allows</p>
             <button
               disabled={trying !== null}
@@ -150,12 +150,12 @@ export default function AgentLog() {
                 setTrying("overspend");
                 await tryOverspend().finally(() => setTrying(null));
               }}
-              className="shrink-0 rounded-[10px] border border-danger px-4 py-2 text-sm font-medium text-danger transition-colors duration-150 hover:bg-danger-soft disabled:opacity-50"
+              className="shrink-0 rounded-[10px] border border-danger px-4 py-2.5 text-sm sm:py-2 font-medium text-danger transition-colors duration-150 hover:bg-danger-soft disabled:opacity-50"
             >
               {trying === "overspend" ? "Asking the contract…" : "Try to take more than the cap"}
             </button>
           </div>
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
             <p className="text-sm text-muted">Ask the contract to pay a meter Adaeze never saved</p>
             <button
               disabled={trying !== null}
@@ -163,7 +163,7 @@ export default function AgentLog() {
                 setTrying("destination");
                 await tryWrongDestination().finally(() => setTrying(null));
               }}
-              className="shrink-0 rounded-[10px] border border-danger px-4 py-2 text-sm font-medium text-danger transition-colors duration-150 hover:bg-danger-soft disabled:opacity-50"
+              className="shrink-0 rounded-[10px] border border-danger px-4 py-2.5 text-sm sm:py-2 font-medium text-danger transition-colors duration-150 hover:bg-danger-soft disabled:opacity-50"
             >
               {trying === "destination" ? "Asking the contract…" : "Try a different meter"}
             </button>

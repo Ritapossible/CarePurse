@@ -47,7 +47,7 @@ const card = "rounded-[28px] border border-[#161412]/[0.06] bg-white shadow-[0_2
 const eyebrow = "text-xs font-medium uppercase tracking-[0.18em] text-[#8a5a2b]";
 const h2 = "mt-4 text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl";
 const lead = "mt-5 max-w-md text-[17px] leading-[1.6] text-secondary";
-const section = "mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 lg:min-h-[80svh] lg:gap-16 lg:py-20";
+const section = "mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 [&>*]:min-w-0 px-6 py-20 lg:min-h-[80svh] lg:gap-16 lg:py-20";
 
 function Arrow() {
   return (
@@ -82,7 +82,7 @@ export default function Home() {
       <SiteHeader />
       <main>
         {/* Hero */}
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-12 pt-12 lg:min-h-[calc(100svh-64px-120px)] lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-8">
+        <section className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pb-12 pt-12 [&>*]:min-w-0 lg:min-h-[calc(100svh-64px-120px)] lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-8">
           <div>
             <p className={eyebrow}>Live on Stellar testnet</p>
             <h1 className="mt-5 text-[44px] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[72px]">Keep Mama’s utilities on</h1>

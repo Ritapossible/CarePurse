@@ -80,8 +80,8 @@ function CodeBox() {
   const [code, setCode] = useState("");
   return (
     <form onSubmit={(e) => { e.preventDefault(); if (code.trim()) saveAccessCode(code); }} className="flex gap-2">
-      <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="Access code" aria-label="Access code" className="flex-1 rounded-[10px] border border-line bg-white px-4 py-3 outline-none focus:border-foreground" />
-      <button className="rounded-[10px] bg-foreground px-5 font-medium text-background">Continue</button>
+      <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="Access code" aria-label="Access code" className="min-w-0 flex-1 rounded-[10px] border border-line bg-white px-4 py-3 outline-none focus:border-foreground" />
+      <button className="shrink-0 rounded-[10px] bg-foreground px-5 font-medium text-background">Continue</button>
     </form>
   );
 }
