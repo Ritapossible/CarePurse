@@ -11,12 +11,18 @@
 [![Next.js](https://img.shields.io/badge/web-Next.js-0F0F0F?logo=nextdotjs)](apps/web)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0F0F0F)](LICENSE)
 
-[**Live app**](https://care-purse.vercel.app) · [**Try the demo**](https://care-purse.vercel.app/demo) · [Architecture](ARCHITECTURE.md) · [Sign-up flow](SIGNUP.md) · [Plan](PLAN.md) · [Deploy](DEPLOY.md)
+[**Live app**](https://care-purse.vercel.app) · [**Try the demo**](https://care-purse.vercel.app/demo) · [**See Version 2 →**](https://care-purse-v2.vercel.app) · [Architecture](ARCHITECTURE.md) · [Sign-up flow](SIGNUP.md) · [Plan](PLAN.md) · [Deploy](DEPLOY.md)
 
 <sub>Live Stellar Testnet payment · sandbox utility fulfilment</sub><br/>
 <sub>A product of <b>R3taLabs</b> · Send care, not cash</sub>
 
 </div>
+
+> [!IMPORTANT]
+> ## 🚀 CarePurse is scaling its platform
+> **This repository is the hackathon build (EmpowerHer, first place), kept as it was submitted.** We are now building **CarePurse Version 2**: not only for Mama, but for anyone who pays bills for someone else (parents, students, house help) and for **businesses** that keep their staff's data and airtime topped up. It adds cable TV (DStv, GOtv, StarTimes), a top-up API for developers and AI agents, and a new look.
+>
+> **Explore what we are building now: [care-purse-v2.vercel.app](https://care-purse-v2.vercel.app)**
 
 <p align="center"><img src="docs/screenshots/landing.jpg" alt="The CarePurse landing page: Keep Mama's utilities on" width="860" /></p>
 
