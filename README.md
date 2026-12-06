@@ -20,7 +20,13 @@
 
 > [!IMPORTANT]
 > ## 🚀 CarePurse is scaling its platform
-> **This repository is the hackathon build (EmpowerHer, first place), kept as it was submitted.** We are now building **CarePurse Version 2**: not only for Mama, but for anyone who pays bills for someone else (parents, students, house help) and for **businesses** that keep their staff's data and airtime topped up. It adds cable TV (DStv, GOtv, StarTimes), a top-up API for developers and AI agents, and a new look.
+> **This repository is the hackathon build (EmpowerHer, first place), kept as it was submitted.** We are now building **CarePurse Version 2**: not only for Mama, but for:
+>
+> - **Individuals** who pay bills for someone else: parents, students, house help
+> - **Businesses** that keep their staff's data and airtime topped up
+> - **Developers** who integrate the CarePurse API, so their apps and AI agents can pay for electricity, airtime, data and cable TV over x402 on Stellar
+>
+> It also adds cable TV (DStv, GOtv, StarTimes) and a new look.
 >
 > **Explore what we are building now: [care-purse-v2.vercel.app](https://care-purse-v2.vercel.app)**
 
