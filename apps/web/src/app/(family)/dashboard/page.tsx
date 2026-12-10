@@ -28,6 +28,7 @@ const ICONS = {
   bell: "M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0",
   eyeOff: "M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.9 8.3 2 12 2 12s3.5 7 10 7c1.6 0 3-.4 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2",
   close: "M6 6l12 12M18 6 6 18",
+  chevron: "m6 9 6 6 6-6",
   copy: "M9 9h11v11H9zM5 15H4V4h11v1",
 };
 function Icon({ d, className = "h-5 w-5" }: { d: string; className?: string }) {
@@ -87,6 +88,7 @@ export default function DashboardPage() {
   const [invite, setInvite] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
   const [hidden, setHidden] = useState(false);
+  const [more, setMore] = useState(false); // the balance details drop-down
   const [sheet, setSheet] = useState<"fund" | "invite" | "plan" | "withdraw" | "alerts" | "details" | null>(null);
   const [details, setDetails] = useState({ meter: "", disco: "ikeja-electric", phone: "", network: "mtn" });
   const [wAmount, setWAmount] = useState("");
@@ -385,7 +387,8 @@ export default function DashboardPage() {
         <div className="space-y-6">
           {/* Balance, with the two money actions */}
           <section className="rounded-[24px] bg-foreground p-6 text-background">
-            <div className="flex items-center gap-2 text-sm text-background/60">
+            {/* Only what can be spent stays in view; the rest is one tap away (the details drop-down). */}
+            <div className="flex items-center justify-center gap-2 text-sm text-background/60">
               Mama can spend
               <button onClick={() => setHidden((h) => !h)} aria-label={hidden ? "Show balance" : "Hide balance"} className="text-background/60 hover:text-background">
                 <Icon d={hidden ? ICONS.eyeOff : ICONS.eye} className="h-4 w-4" />
@@ -393,30 +396,40 @@ export default function DashboardPage() {
             </div>
             {purse.balanceUsdc == null ? (
               // Stellar couldn't be read just now: never show a false ₦0.
-              <div className="mt-3">
+              <div className="mt-3 text-center">
                 <div className="text-2xl font-medium leading-tight">Balance unavailable</div>
                 <p className="mt-1 text-sm text-background/70">We couldn’t reach Stellar just now. <button onClick={() => load()} className="font-medium text-background underline underline-offset-4">Try again</button></p>
               </div>
             ) : (
-              <div className="mt-3 text-[40px] font-medium leading-none tracking-[-0.02em] tabular-nums sm:text-[44px]">{hidden ? "₦ ••••••" : naira(purse.spendableNgn ?? purse.balanceNgn ?? 0)}</div>
+              <div className="mt-3 text-center text-[44px] font-medium leading-none tracking-[-0.02em] tabular-nums sm:text-[48px]">{hidden ? "₦ ••••••" : naira(purse.spendableNgn ?? purse.balanceNgn ?? 0)}</div>
             )}
-            {!hidden && purse.balanceUsdc != null && (
-              <p className="mt-2 text-sm text-background/70 tabular-nums">
-                {naira(purse.balanceNgn ?? 0)} in the purse{purse.feeBps ? ` · includes a ${purse.feeBps / 100}% service fee` : ""}
-              </p>
-            )}
-            {purse.rate && !hidden && purse.balanceUsdc != null && (
-              <p className="mt-1 text-xs text-background/40 tabular-nums">{Number(purse.balanceUsdc ?? 0).toFixed(2)} USDC · ₦{purse.rate.ngnPerUsdc.toLocaleString("en-NG")} per USDC{purse.rate.live ? " today" : ""}</p>
-            )}
-            <div className="mt-6">
-              <div className="flex justify-between text-sm">
-                <span className="text-background/60">Spent this month</span>
-                <span className="tabular-nums">{hidden ? "••••" : naira(month)} <span className="text-background/50">of {naira(purse.monthlyCap)}</span></span>
+            {purse.balanceUsdc != null && (
+              <div className="mt-5 flex justify-center">
+                <button
+                  onClick={() => setMore((m) => !m)}
+                  aria-expanded={more}
+                  aria-controls="balance-details"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-background/10 px-4 text-sm text-background/80 transition-colors duration-150 hover:bg-background/15 hover:text-background"
+                >
+                  Details
+                  <Icon d={ICONS.chevron} className={`h-4 w-4 transition-transform duration-150 ${more ? "rotate-180" : ""}`} />
+                </button>
               </div>
-              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-background/15">
-                <div className="h-full rounded-full bg-background" style={{ width: `${Math.max(used, month > 0 ? 2 : 0)}%` }} />
+            )}
+            {more && purse.balanceUsdc != null && (
+              <div id="balance-details" className="mt-4 space-y-2.5 rounded-[16px] bg-background/[0.07] p-4 text-sm tabular-nums">
+                <div className="flex justify-between gap-4"><span className="text-background/60">In the purse</span><span>{hidden ? "••••" : naira(purse.balanceNgn ?? 0)}</span></div>
+                {purse.feeBps ? <div className="flex justify-between gap-4"><span className="text-background/60">Service fee</span><span>{purse.feeBps / 100}% on each top-up, included</span></div> : null}
+                <div className="flex justify-between gap-4"><span className="text-background/60">In dollars</span><span>{hidden ? "••••" : `${Number(purse.balanceUsdc ?? 0).toFixed(2)} USDC`}</span></div>
+                {purse.rate && <div className="flex justify-between gap-4"><span className="text-background/60">Rate{purse.rate.live ? " today" : ""}</span><span>₦{purse.rate.ngnPerUsdc.toLocaleString("en-NG")} per USDC</span></div>}
+                <div className="border-t border-background/10 pt-2.5">
+                  <div className="flex justify-between gap-4"><span className="text-background/60">Spent this month</span><span>{hidden ? "••••" : naira(month)} <span className="text-background/50">of {naira(purse.monthlyCap)}</span></span></div>
+                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-background/15">
+                    <div className="h-full rounded-full bg-background" style={{ width: `${Math.max(used, month > 0 ? 2 : 0)}%` }} />
+                  </div>
+                </div>
               </div>
-            </div>
+            )}
             <div className="mt-6 grid grid-cols-2 gap-3">
               <button onClick={() => setSheet("fund")} className="inline-flex h-11 items-center justify-center gap-2 rounded-[12px] bg-background text-sm font-medium text-foreground transition-opacity duration-150 hover:opacity-90">
                 <Icon d={ICONS.add} className="h-4 w-4" />Add money
