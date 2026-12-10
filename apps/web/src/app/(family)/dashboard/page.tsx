@@ -419,9 +419,9 @@ export default function DashboardPage() {
             {more && purse.balanceUsdc != null && (
               <div id="balance-details" className="mt-4 space-y-2.5 rounded-[16px] bg-background/[0.07] p-4 text-sm tabular-nums">
                 <div className="flex justify-between gap-4"><span className="text-background/60">In the purse</span><span>{hidden ? "••••" : naira(purse.balanceNgn ?? 0)}</span></div>
-                {purse.feeBps ? <div className="flex justify-between gap-4"><span className="text-background/60">Service fee</span><span>{purse.feeBps / 100}% on each top-up, included</span></div> : null}
                 <div className="flex justify-between gap-4"><span className="text-background/60">In dollars</span><span>{hidden ? "••••" : `${Number(purse.balanceUsdc ?? 0).toFixed(2)} USDC`}</span></div>
                 {purse.rate && <div className="flex justify-between gap-4"><span className="text-background/60">Rate{purse.rate.live ? " today" : ""}</span><span>₦{purse.rate.ngnPerUsdc.toLocaleString("en-NG")} per USDC</span></div>}
+                {purse.feeBps ? <div className="flex justify-between gap-4"><span className="whitespace-nowrap text-background/60">Service fee</span><span className="text-right">{purse.feeBps / 100}% per top-up, included</span></div> : null}
                 <div className="border-t border-background/10 pt-2.5">
                   <div className="flex justify-between gap-4"><span className="text-background/60">Spent this month</span><span>{hidden ? "••••" : naira(month)} <span className="text-background/50">of {naira(purse.monthlyCap)}</span></span></div>
                   <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-background/15">
